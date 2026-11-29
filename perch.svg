@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6ea8ff"/>
+      <stop offset="1" stop-color="#2f5fd0"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#sky)"/>
+  <rect x="16" y="74" width="96" height="34" rx="11" fill="#ffffff"/>
+  <rect x="25" y="83" width="16" height="16" rx="4" fill="#9db8e8"/>
+  <rect x="87" y="83" width="16" height="16" rx="4" fill="#9db8e8"/>
+  <rect x="47" y="62" width="34" height="34" rx="9" fill="#ffb02e" stroke="#ffffff" stroke-width="4"/>
+  <!-- a small bird perched on the raised tile -->
+  <path d="M52 52c0-14 10-24 23-22 5 1 9 4 11 8l9 3-9 4c-1 10-9 17-19 17H44l11-8c-2-0.500-3-1-3-2z" fill="#ffffff"/>
+  <circle cx="78" cy="38" r="2.600" fill="#1f2328"/>
+</svg>
