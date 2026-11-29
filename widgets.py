@@ -3,7 +3,7 @@
 import os
 
 from PyQt5.QtCore import QAbstractAnimation, QEasingCurve, QPointF, QRect, QRectF, Qt, QVariantAnimation
-from PyQt5.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
+from PyQt5.QtGui import QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap
 from PyQt5.QtWidgets import QAbstractButton, QWidget
 
 COLUMNS, ROWS = 11, 5
@@ -24,6 +24,7 @@ SLIDE_MS = 170
 LOGIN_SHOW = 3.5  # seconds the dock stays up after login
 
 INK, DIM, HOVER, SELECT, LINE = "#1f2328", "#7a808a", "#eef1f5", "#dbe7fb", "#d9dce1"
+CLOVER, CLOVER_LIT = "#2f9e55", "#3cbf6a"
 ACCENT = "#2f6fd6"
 STYLE = f"""
 QLineEdit {{ background: transparent; border: none; border-bottom: 1px solid #9aa0a8; border-radius: 0;
@@ -38,6 +39,28 @@ QMenu::item {{ padding: 6px 22px; }}
 QMenu::item:selected {{ background: {SELECT}; }}
 QMenu::item:disabled {{ color: {DIM}; }}
 """
+
+
+def draw_clover(p, color):
+    """A four-leaf clover centred on (0, 0), about 28 pixels across."""
+    leaf = QPainterPath(QPointF(0, -0.8))  # one heart-shaped leaf, pointing up from the middle
+    leaf.cubicTo(-3.5, -3.5, -9, -6.5, -7.6, -10.4)
+    leaf.cubicTo(-6.4, -13.8, -1.6, -13.6, 0, -10.6)
+    leaf.cubicTo(1.6, -13.6, 6.4, -13.8, 7.6, -10.4)
+    leaf.cubicTo(9, -6.5, 3.5, -3.5, 0, -0.8)
+    p.save()
+    p.setPen(QPen(color, 1.8, Qt.SolidLine, Qt.RoundCap))
+    p.setBrush(Qt.NoBrush)
+    stem = QPainterPath(QPointF(0, 0))
+    stem.quadTo(1.5, 8, 7, 13)
+    p.drawPath(stem)
+    p.setPen(Qt.NoPen)
+    p.setBrush(color)
+    p.rotate(45)
+    for _ in range(4):
+        p.drawPath(leaf)
+        p.rotate(90)
+    p.restore()
 
 
 def tile_icon(text):
@@ -160,14 +183,10 @@ class Button(QAbstractButton):
             p.setBrush(QColor(SELECT if self.selected else HOVER))
             p.drawRoundedRect(area, 8, 8)
         c = area.center()
-        if self.symbol == "start":  # the four panes of the Win key
+        if self.symbol == "start":
             p.translate(c)
             p.scale(self.zoom, self.zoom)
-            p.setPen(Qt.NoPen)
-            p.setBrush(QColor(ACCENT if self.underMouse() else INK))
-            for dx in (-10, 1):
-                for dy in (-10, 1):
-                    p.drawRoundedRect(QRectF(dx, dy, 9, 9), 1.5, 1.5)
+            draw_clover(p, QColor(CLOVER_LIT if self.underMouse() else CLOVER))
         elif self.symbol == "close":
             p.setPen(QPen(QColor(INK), 1.5, Qt.SolidLine, Qt.RoundCap))
             p.drawLine(c + QPointF(-4.5, -4.5), c + QPointF(4.5, 4.5))
